@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>إلى الأبد مع جوجو</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap");
+
+      :root {
+        --accent: #ff2e63;
+        --dark-bg: #050507;
+        --glass: rgba(255, 255, 255, 0.03);
+        --gold: #ffd700;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--dark-bg);
+        font-family: "Cairo", sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        touch-action: none;
+      }
+
+      /* خلفية الكون المتحركة المحسنة */
+      .universe {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #1a1a2e 0%, #050507 100%);
+        z-index: -1;
+      }
+
+      .star-dust {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: falling var(--speed) linear infinite;
+      }
+
+      @keyframes falling {
+        from {
+          transform: translateY(-100vh) translateX(0);
+        }
+        to {
+          transform: translateY(100vh) translateX(50px);
+        }
+      }
+
+      /* التصميم الزجاجي */
+      .card {
+        text-align: center;
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        padding: 50px 35px;
+        border-radius: 50px;
+        width: 85%;
+        max-width: 380px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9);
+        z-index: 100;
+        position: relative;
+        animation: cardEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      @keyframes cardEntrance {
+        from {
+          opacity: 0;
+          transform: translateY(50px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      h2 {
+        font-weight: 300;
+        line-height: 1.8;
+        font-size: 1.25rem;
+        margin-bottom: 35px;
+        color: #e2e8f0;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 18px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-top: 15px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-main {
+        background: linear-gradient(45deg, var(--accent), #ff6b6b);
+        color: white;
+        box-shadow: 0 15px 35px rgba(255, 46, 99, 0.4);
+      }
+
+      .btn-main:active {
+        transform: scale(0.95);
+      }
+
+      .btn-escape {
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 1000;
+      }
+
+      /* القصة السينمائية */
+      #story-scene {
+        display: none;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 500;
+      }
+
+      .svg-container {
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+      }
+      .line {
+        fill: none;
+        stroke: white;
+        stroke-width: 2;
+        stroke-linecap: round;
+        transition: all 1s ease;
+      }
+      .mountain-path {
+        stroke: rgba(255, 255, 255, 0.1);
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+      }
+
+      .caption {
+        font-size: 1.1rem;
+        color: #cbd5e0;
+        margin-top: 40px;
+        min-height: 80px;
+        text-align: center;
+        padding: 0 40px;
+        font-style: italic;
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+
+      /* المشهد النهائي */
+      #final-stage {
+        display: none;
+        text-align: center;
+        z-index: 1000;
+      }
+      .heart-grid {
+        display: grid;
+        grid-template-columns: repeat(13, 6.5vw);
+        justify-content: center;
+        gap: 2px;
+      }
+      .heart-dot {
+        width: 6.5vw;
+        height: 6.5vw;
+        background: var(--accent);
+        clip-path: path(
+          "M12 4.435c-1.989-5.399-12-4.597-12 3.568 0 4.06 3.06 6.06 12 14.125 8.94-8.065 12-10.065 12-14.125 0-8.165-10.011-9.034-12-3.568z"
+        );
+        opacity: 0;
+        transform: scale(0);
+      }
+      .pop-heart {
+        animation: heartPop 0.6s forwards, heartPulse 2s infinite 2s;
+      }
+
+      @keyframes heartPop {
+        to {
+          opacity: 1;
+          transform: scale(0.65);
+        }
+      }
+      @keyframes heartPulse {
+        0%,
+        100% {
+          transform: scale(0.65);
+          filter: brightness(1);
+        }
+        50% {
+          transform: scale(0.8);
+          filter: brightness(1.4) drop-shadow(0 0 10px var(--accent));
+        }
+      }
+
+      .name-banner {
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin: 25px 0 10px;
+        background: linear-gradient(to bottom, #fff 30%, var(--accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 20px rgba(255, 46, 99, 0.5));
+        letter-spacing: -2px;
+      }
+
+      #error-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="universe" id="universe"></div>
+
+    <div id="stage1" class="card">
+      <h2>
+        في هذا الكون الشاسع.. <br />
+        هل تمنحيني لحظة من قلبكِ؟ ✨
+      </h2>
+      <button class="btn btn-main" onclick="toStage2()">بكل حب</button>
+      <button
+        id="no1"
+        class="btn btn-escape"
+        onmouseover="stubborn(this)"
+        ontouchstart="stubborn(this)"
+      >
+        لا أحبك
+      </button>
+    </div>
+
+    <div id="stage2" class="card" style="display: none">
+      <h2>
+        يقولون أن النجوم تضيء الظلام.. <br />
+        فهل تظنين أن لحياتي ضوءاً بدونكِ؟ 🥺
+      </h2>
+      <button class="btn btn-main" onclick="startCinema()">
+        أنتِ كل ضيائي
+      </button>
+      <button
+        id="no2"
+        class="btn btn-escape"
+        onmouseover="stubborn(this)"
+        ontouchstart="stubborn(this)"
+        onclick="forceError()"
+      >
+        ربما نعم
+      </button>
+    </div>
+
+    <div id="error-modal">
+      <div class="card" style="border: 2px solid var(--accent)">
+        <h1 style="color: var(--accent); font-size: 4rem; margin: 0">✕</h1>
+        <h3 style="margin-top: 10px">عنادٌ غير مسموح</h3>
+        <p style="color: #cbd5e0">
+          عذراً "جوجو"، تم تعطيل هذا الخيار برمجياً لأن قلبي يرفض تصديقه.
+        </p>
+        <button class="btn btn-main" onclick="closeModal()">
+          العودة للمسار الصحيح
+        </button>
+      </div>
+    </div>
+
+    <div id="story-scene">
+      <svg class="svg-container" width="300" height="300" viewBox="0 0 200 200">
+        <path
+          id="mtn"
+          class="line mountain-path"
+          d="M10,180 L50,180 L100,60 L150,180 L190,180"
+        />
+        <g
+          id="traveler"
+          style="transform: translate(20px, 165px); transition: all 4s linear"
+        >
+          <circle class="line" cx="0" cy="0" r="6" />
+          <path class="line" d="M0,6 L0,18 M-6,28 L0,18 L6,28" />
+          <path id="arm-l" class="line" d="M-6,12 L0,15 L6,12" />
+          <text
+            id="mini-heart"
+            x="-6"
+            y="-15"
+            style="
+              fill: var(--accent);
+              font-size: 14px;
+              opacity: 0;
+              transition: 0.5s;
+            "
+          >
+            ❤️
+          </text>
+        </g>
+        <g id="flower" style="opacity: 0; transition: 1s">
+          <path class="line" d="M175,180 L175,155" stroke="#4caf50" />
+          <path
+            d="M175,155 Q165,145 175,135 Q185,145 175,155"
+            fill="var(--accent)"
+          />
+        </g>
+      </svg>
+      <div id="caption" class="caption"></div>
+      <button
+        id="finalBtn"
+        class="btn btn-main"
+        style="display: none; width: 200px; margin-top: 30px"
+        onclick="showFinal()"
+      >
+        رؤية عهدي الأخير
+      </button>
+    </div>
+
+    <div id="final-stage" class="card">
+      <div class="heart-grid" id="grid"></div>
+      <div style="margin-top: 30px">
+        <span class="name-banner">جوجو</span>
+        <p style="color: #fff; font-size: 1.3rem; font-weight: bold; margin: 0">
+          أنا أحبكِ وسأظل أحبكِ إلى الأبد
+        </p>
+        <div
+          style="
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 20px auto;
+            border-radius: 2px;
+          "
+        ></div>
+        <p style="color: #94a3b8; line-height: 1.8; font-size: 0.95rem">
+          أعدكِ أن أكون لكِ الجبل الثابت، <br />
+          والأمان الذي لا يزول، والقلب الذي <br />
+          لا ينبض إلا باسمكِ.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // إنشاء غبار النجوم
+      const universe = document.getElementById("universe");
+      for (let i = 0; i < 60; i++) {
+        let star = document.createElement("div");
+        star.className = "star-dust";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.setProperty("--speed", Math.random() * 7 + 5 + "s");
+        star.style.animationDelay = Math.random() * 10 + "s";
+        universe.appendChild(star);
+      }
+
+      function stubborn(btn) {
+        const x =
+          Math.random() * (window.innerWidth - btn.offsetWidth - 40) + 20;
+        const y =
+          Math.random() * (window.innerHeight - btn.offsetHeight - 40) + 20;
+        btn.style.position = "fixed";
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+
+        const txts = [
+          "لا تحاولي!",
+          "مستحيل..",
+          "خطأ جسيم",
+          "أنا أهرب",
+          "انسي الأمر",
+        ];
+        btn.innerText = txts[Math.floor(Math.random() * txts.length)];
+      }
+
+      function forceError() {
+        document.getElementById("error-modal").style.display = "flex";
+      }
+      function closeModal() {
+        document.getElementById("error-modal").style.display = "none";
+      }
+
+      function toStage2() {
+        document.getElementById("stage1").style.display = "none";
+        document.getElementById("stage2").style.display = "block";
+      }
+
+      function startCinema() {
+        document.getElementById("stage2").style.display = "none";
+        document.getElementById("story-scene").style.display = "flex";
+
+        const mtn = document.getElementById("mtn");
+        const traveler = document.getElementById("traveler");
+        const cap = document.getElementById("caption");
+        const flower = document.getElementById("flower");
+        const miniHeart = document.getElementById("mini-heart");
+
+        const steps = [
+          {
+            t: "الحياة جبالٌ من التحديات، وعقباتٌ تظنها العيون مستحيلة..",
+            d: 500,
+          },
+          {
+            t: "لكنني لم أتعلم معنى الانسحاب، طالما أنكِ أنتِ وجهتي..",
+            d: 4000,
+          },
+          { t: "كل تعبٍ في طريقي إليكِ هو راحةٌ لقلبي..", d: 8000 },
+          {
+            t: "أنتِ الوردة التي سأحميها بعمري، والعهد الذي لن ينكسر.",
+            d: 11000,
+          },
+        ];
+
+        setTimeout(() => {
+          mtn.style.strokeDashoffset = "0";
+        }, 500);
+
+        steps.forEach((step) => {
+          setTimeout(() => {
+            cap.style.opacity = 0;
+            setTimeout(() => {
+              cap.innerText = step.t;
+              cap.style.opacity = 1;
+            }, 500);
+          }, step.d);
+        });
+
+        setTimeout(() => {
+          traveler.style.transform = "translate(100px, 45px)";
+        }, 3500);
+        setTimeout(() => {
+          traveler.style.transform = "translate(160px, 165px)";
+        }, 7500);
+
+        setTimeout(() => {
+          flower.style.opacity = 1;
+          miniHeart.style.opacity = 1;
+          document.getElementById("finalBtn").style.display = "inline-block";
+        }, 11500);
+      }
+
+      function showFinal() {
+        document.getElementById("story-scene").style.display = "none";
+        document.getElementById("final-stage").style.display = "block";
+
+        const shape = [
+          [0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0],
+          [0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0],
+          [1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1],
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+          [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+          [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+          [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+        ];
+        const grid = document.getElementById("grid");
+        shape.forEach((row, ri) => {
+          row.forEach((cell, ci) => {
+            const d = document.createElement("div");
+            if (cell === 1) {
+              d.className = "heart-dot";
+              setTimeout(() => d.classList.add("pop-heart"), (ri + ci) * 50);
+            }
+            grid.appendChild(d);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
